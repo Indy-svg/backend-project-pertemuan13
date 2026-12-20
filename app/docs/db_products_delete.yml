@@ -1,0 +1,35 @@
+tags:
+- MySQL - Produk
+summary: Hapus produk (Khusus Admin)
+description: Menghapus produk dari tabel `products` berdasarkan ID.
+security:
+- BearerAuth: []
+parameters:
+- name: product_id
+  in: path
+  required: true
+  description: ID produk yang dihapus
+  schema:
+    type: integer
+    minimum: 1
+  example: 1
+responses:
+  200:
+    description: Produk dihapus
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Produk berhasil dihapus dari DB
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'
+  404:
+    $ref: '#/components/responses/NotFound'

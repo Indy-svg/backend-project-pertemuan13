@@ -1,0 +1,40 @@
+tags:
+- MySQL - Produk
+summary: Tambah produk baru (Khusus Admin)
+description: Menyimpan produk baru ke MySQL setelah divalidasi Marshmallow. `stock` opsional (bawaan 0).
+security:
+- BearerAuth: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/ProductCreate'
+      example:
+        name: Kopi Susu
+        price: 15000
+        stock: 20
+responses:
+  201:
+    description: Produk tersimpan
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Produk tersimpan di DB
+            data:
+              $ref: '#/components/schemas/Product'
+  400:
+    $ref: '#/components/responses/BadRequest'
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'
+  422:
+    $ref: '#/components/responses/ValidationFailed'

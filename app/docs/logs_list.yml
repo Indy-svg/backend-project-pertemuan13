@@ -1,0 +1,28 @@
+tags:
+- MongoDB - Log Aktivitas
+summary: 20 log aktivitas terbaru
+description: Mengambil maksimal 20 dokumen terbaru dari koleksi `activity_logs`. Role `user` dan `admin`.
+security:
+- BearerAuth: []
+responses:
+  200:
+    description: Daftar log
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            total:
+              type: integer
+              example: 1
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/LogDocument'
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  500:
+    $ref: '#/components/responses/ServerError'

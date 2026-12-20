@@ -1,0 +1,32 @@
+tags:
+- MySQL - Produk
+summary: Detail produk berdasarkan ID
+description: Mengambil satu produk berdasarkan primary key. Role `user` dan `admin`.
+security:
+- BearerAuth: []
+parameters:
+- name: product_id
+  in: path
+  required: true
+  description: ID produk
+  schema:
+    type: integer
+    minimum: 1
+  example: 1
+responses:
+  200:
+    description: Produk ditemukan
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            data:
+              $ref: '#/components/schemas/Product'
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  404:
+    $ref: '#/components/responses/NotFound'

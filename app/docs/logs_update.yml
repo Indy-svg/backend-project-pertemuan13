@@ -1,0 +1,47 @@
+tags:
+- MongoDB - Log Aktivitas
+summary: Perbarui log dengan $set (Khusus Admin)
+description: 'Pembaruan parsial: hanya `action` dan `metadata` yang boleh diubah; minimal satu field dikirim.'
+security:
+- BearerAuth: []
+parameters:
+- name: log_id
+  in: path
+  required: true
+  description: ObjectId MongoDB (24 karakter heksadesimal)
+  schema:
+    type: string
+    pattern: ^[0-9a-fA-F]{24}$
+  example: 6b0b1068232fee97a08fbf05
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/LogUpdate'
+      example:
+        action: UJI_SWAGGER_UPDATE
+responses:
+  200:
+    description: Log diperbarui
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Dokumen log berhasil diperbarui
+  400:
+    $ref: '#/components/responses/BadRequest'
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'
+  404:
+    $ref: '#/components/responses/NotFound'
+  422:
+    $ref: '#/components/responses/ValidationFailed'

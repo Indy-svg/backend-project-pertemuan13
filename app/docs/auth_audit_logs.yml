@@ -1,0 +1,28 @@
+tags:
+- Autentikasi
+summary: Riwayat login dan registrasi (MongoDB)
+description: Mengambil 20 catatan audit terbaru dari koleksi `auth_audit_logs`. Khusus `admin`.
+security:
+- BearerAuth: []
+responses:
+  200:
+    description: Daftar audit
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            total:
+              type: integer
+              example: 1
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/AuditLog'
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'

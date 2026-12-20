@@ -1,0 +1,42 @@
+tags:
+- MongoDB - Log Aktivitas
+summary: Simpan log baru (Khusus Admin)
+description: Menyimpan dokumen log ke MongoDB. `action` wajib huruf besar/angka/underscore. `timestamp`
+  diisi server.
+security:
+- BearerAuth: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/LogCreate'
+      example:
+        user_id: ADM-01
+        action: UJI_SWAGGER
+        metadata:
+          sumber: swagger-ui
+responses:
+  201:
+    description: Log tersimpan
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Log aktivitas tersimpan
+            data:
+              $ref: '#/components/schemas/LogDocument'
+  400:
+    $ref: '#/components/responses/BadRequest'
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'
+  422:
+    $ref: '#/components/responses/ValidationFailed'

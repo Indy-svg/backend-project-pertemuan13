@@ -1,0 +1,50 @@
+tags:
+- MySQL - Pagination & Transaksi
+summary: Produk dengan pagination dan pencarian
+description: Membaca tabel `product_items` (relasi ke kategori) dengan pagination. `search` memfilter
+  nama produk (LIKE, tidak peka huruf besar/kecil). Role `user` dan `admin`.
+security:
+- BearerAuth: []
+parameters:
+- name: page
+  in: query
+  required: false
+  description: Nomor halaman
+  schema:
+    type: integer
+    default: 1
+    minimum: 1
+- name: per_page
+  in: query
+  required: false
+  description: Jumlah item per halaman
+  schema:
+    type: integer
+    default: 5
+    minimum: 1
+- name: search
+  in: query
+  required: false
+  description: Kata kunci nama produk
+  schema:
+    type: string
+  example: laptop
+responses:
+  200:
+    description: Halaman produk
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProductItem'
+            pagination:
+              $ref: '#/components/schemas/Pagination'
+  401:
+    $ref: '#/components/responses/Unauthorized'

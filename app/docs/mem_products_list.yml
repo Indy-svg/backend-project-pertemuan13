@@ -1,0 +1,34 @@
+tags:
+- Produk In-Memory (Layered)
+summary: Daftar produk (repository in-memory)
+description: Contoh arsitektur berlapis route, service, repository. Data hilang saat server dimulai ulang.
+  Role `user` dan `admin`.
+security:
+- BearerAuth: []
+responses:
+  200:
+    description: Daftar produk
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            data:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  name:
+                    type: string
+                    example: Laptop Pro
+                  price:
+                    type: number
+                    example: 15000000
+  401:
+    $ref: '#/components/responses/Unauthorized'

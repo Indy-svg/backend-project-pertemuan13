@@ -1,0 +1,51 @@
+tags:
+- Demo Validasi & Error
+summary: Demo validasi registrasi (Khusus Admin)
+description: Hanya memvalidasi payload dengan skema Marshmallow dan mengembalikannya tanpa password. Tidak
+  menyimpan data.
+security:
+- BearerAuth: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/RegisterRequest'
+      example:
+        username: budi_santoso
+        email: budi@stikom.ac.id
+        password: Password123
+responses:
+  201:
+    description: Data valid
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Data registrasi valid dan siap diproses
+            data:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: budi_santoso
+                email:
+                  type: string
+                  example: budi@stikom.ac.id
+                role:
+                  type: string
+                  example: user
+  400:
+    $ref: '#/components/responses/BadRequest'
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'
+  422:
+    $ref: '#/components/responses/ValidationFailed'

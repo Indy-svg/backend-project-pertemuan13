@@ -1,0 +1,24 @@
+tags:
+- Autentikasi
+summary: Panel admin (GET)
+description: Contoh endpoint khusus role `admin`. Token role `user` ditolak dengan 403.
+security:
+- BearerAuth: []
+responses:
+  200:
+    description: Akses admin diterima
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Selamat datang di Panel Kontrol Administrator
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'

@@ -1,0 +1,41 @@
+tags:
+- MySQL - Pagination & Transaksi
+summary: Transaksi atomik kategori + produk (Khusus Admin)
+description: Membuat kategori (jika belum ada) dan produk dalam satu transaksi. Jika salah satu langkah
+  gagal, seluruhnya di-rollback.
+security:
+- BearerAuth: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/TransactionRequest'
+      example:
+        category_name: Minuman
+        product_name: Teh Botol
+        price: 5000
+responses:
+  201:
+    description: Transaksi berhasil
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Transaksi berhasil disimpan
+            data:
+              $ref: '#/components/schemas/ProductItem'
+  400:
+    $ref: '#/components/responses/BadRequest'
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'
+  422:
+    $ref: '#/components/responses/ValidationFailed'

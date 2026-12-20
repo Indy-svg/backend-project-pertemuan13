@@ -1,0 +1,50 @@
+tags:
+- MySQL - Produk
+summary: Perbarui produk (Khusus Admin)
+description: 'Pembaruan parsial: kirim minimal satu dari `name`, `price`, `stock`. Urutan pemeriksaan:
+  token, peran, isi data, keberadaan produk.'
+security:
+- BearerAuth: []
+parameters:
+- name: product_id
+  in: path
+  required: true
+  description: ID produk yang diubah
+  schema:
+    type: integer
+    minimum: 1
+  example: 1
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/ProductUpdate'
+      example:
+        price: 17500
+responses:
+  200:
+    description: Produk diperbarui
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Produk berhasil diperbarui
+            data:
+              $ref: '#/components/schemas/Product'
+  400:
+    $ref: '#/components/responses/BadRequest'
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'
+  404:
+    $ref: '#/components/responses/NotFound'
+  422:
+    $ref: '#/components/responses/ValidationFailed'

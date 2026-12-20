@@ -1,0 +1,51 @@
+tags:
+- Produk In-Memory (Layered)
+summary: Detail produk in-memory
+description: Mengambil satu produk dari repository in-memory.
+security:
+- BearerAuth: []
+parameters:
+- name: product_id
+  in: path
+  required: true
+  description: ID produk
+  schema:
+    type: integer
+    minimum: 1
+  example: 1
+responses:
+  200:
+    description: Produk ditemukan
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            data:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  example: 1
+                name:
+                  type: string
+                  example: Laptop Pro
+                price:
+                  type: number
+                  example: 15000000
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  404:
+    description: Produk tidak ditemukan
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+        example:
+          error: Produk tidak ditemukan

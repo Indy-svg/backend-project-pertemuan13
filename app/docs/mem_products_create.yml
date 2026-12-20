@@ -1,0 +1,64 @@
+tags:
+- Produk In-Memory (Layered)
+summary: Tambah produk in-memory (Khusus Admin)
+description: 'Validasi dilakukan di service: `name` dan `price` wajib, `price` harus lebih besar dari
+  0.'
+security:
+- BearerAuth: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          name:
+            type: string
+            example: Teh
+          price:
+            type: number
+            example: 5000
+        required:
+        - name
+        - price
+      example:
+        name: Teh
+        price: 5000
+responses:
+  201:
+    description: Produk ditambahkan
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            data:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  example: 1
+                name:
+                  type: string
+                  example: Laptop Pro
+                price:
+                  type: number
+                  example: 15000000
+  400:
+    description: Nama dan harga wajib diisi
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+        example:
+          error: Nama dan harga wajib diisi
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  403:
+    $ref: '#/components/responses/Forbidden'

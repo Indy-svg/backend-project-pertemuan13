@@ -1,0 +1,61 @@
+tags:
+- Autentikasi
+summary: Login dan penerbitan JWT
+description: Memverifikasi kredensial lalu menerbitkan `access_token` (berlaku 2 jam) berisi klaim `role`
+  dan `username`. Salin nilai `access_token` ke tombol **Authorize**. Dibatasi 5 percobaan per menit per
+  IP.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/LoginRequest'
+      examples:
+        admin:
+          summary: Login admin
+          value:
+            username: admin_bwi
+            password: Admin123!
+        user:
+          summary: Login user
+          value:
+            username: mhs_stikom
+            password: Password123
+responses:
+  200:
+    description: Login berhasil
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Login berhasil
+            access_token:
+              type: string
+              example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+            token_type:
+              type: string
+              example: Bearer
+            user:
+              $ref: '#/components/schemas/User'
+  400:
+    $ref: '#/components/responses/BadRequest'
+  401:
+    description: Username atau password salah (pesan sengaja sama untuk keduanya)
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/ErrorResponse'
+        example:
+          status: fail
+          code: 401
+          message: Kredensial username atau password salah
+  422:
+    $ref: '#/components/responses/ValidationFailed'
+  429:
+    $ref: '#/components/responses/TooManyRequests'

@@ -1,0 +1,57 @@
+tags:
+- Autentikasi
+summary: Registrasi akun baru
+description: Membuat akun di MySQL. Password di-hash (PBKDF2-SHA256), tidak pernah disimpan atau dikembalikan.
+  Dibatasi 5 permintaan per menit per IP. Gunakan contoh `admin` untuk membuat akun admin yang diperlukan
+  endpoint CRUD.
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: '#/components/schemas/RegisterRequest'
+      examples:
+        user:
+          summary: Akun user biasa
+          value:
+            username: mhs_stikom
+            email: mhs@stikom.ac.id
+            password: Password123
+        admin:
+          summary: Akun admin
+          value:
+            username: admin_bwi
+            email: admin@stikom.ac.id
+            password: Admin123!
+            role: admin
+responses:
+  201:
+    description: Registrasi berhasil
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            message:
+              type: string
+              example: Registrasi akun berhasil
+            data:
+              $ref: '#/components/schemas/User'
+  400:
+    $ref: '#/components/responses/BadRequest'
+  409:
+    description: Username atau email sudah terdaftar
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/ErrorResponse'
+        example:
+          status: fail
+          message: Username atau email sudah terdaftar
+  422:
+    $ref: '#/components/responses/ValidationFailed'
+  429:
+    $ref: '#/components/responses/TooManyRequests'

@@ -1,0 +1,32 @@
+tags:
+- Autentikasi
+summary: Profil dari klaim token
+description: Dapat diakses semua pengguna yang sudah login (role user dan admin). Data diambil dari klaim
+  JWT.
+security:
+- BearerAuth: []
+responses:
+  200:
+    description: Identitas dari token
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            status:
+              type: string
+              example: success
+            data:
+              type: object
+              properties:
+                user_id:
+                  type: string
+                  example: '3'
+                username:
+                  type: string
+                  example: mhs_stikom
+                role:
+                  type: string
+                  example: user
+  401:
+    $ref: '#/components/responses/Unauthorized'

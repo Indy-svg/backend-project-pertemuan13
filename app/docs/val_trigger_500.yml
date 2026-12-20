@@ -1,0 +1,12 @@
+tags:
+- Demo Validasi & Error
+summary: Simulasi galat 500
+description: Sengaja memicu pembagian dengan nol untuk menguji Global Error Handler. Respons aman tanpa
+  detail internal; galat dicatat ke `logs/app_error.log` dan MongoDB `error_logs`.
+security:
+- BearerAuth: []
+responses:
+  401:
+    $ref: '#/components/responses/Unauthorized'
+  500:
+    $ref: '#/components/responses/ServerError'
